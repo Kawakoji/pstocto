@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String?
+  passwordHash   String
+  passwordSalt   String
+  weeklyGoal           Int             @default(30)
+  pronoteConnectedAt   DateTime?
+  pronoteEnt           String?
+  pronoteIdentifiant   String?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  decks                Deck[]
+  revisionSheets       RevisionSheet[]
+  badges               UserBadge[]
+  pronoteImports       PronoteImport[]
+  pronoteItems         PronoteItem[]
+  className            String?
+}
+
+model Deck {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  subject     String?
+  level       String?
+  chapter     String?
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  cards       Card[]
+
+  @@index([userId])
+}
+
+model RevisionSheet {
+  id        String   @id @default(cuid())
+  title     String
+  topic     String
+  content   String
+  subject   String?
+  level     String?
+  chapter   String?
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Card {
+  id             String      @id @default(cuid())
+  front          String
+  back           String
+  hint           String?
+  interval       Int         @default(0)
+  repetition     Int         @default(0)
+  easeFactor     Float       @default(2.5)
+  nextReviewDate DateTime    @default(now())
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  deckId         String
+  deck           Deck        @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  reviewLogs     ReviewLog[]
+
+  @@index([deckId])
+  @@index([nextReviewDate])
+}
+
+model ReviewLog {
+  id         String   @id @default(cuid())
+  rating     String
+  reviewedAt DateTime @default(now())
+  cardId     String
+  card       Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@index([cardId])
+  @@index([reviewedAt])
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  badgeId  String
+  earnedAt DateTime @default(now())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+  @@index([userId])
+}
+
+model PronoteImport {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PronoteItem {
+  id             String       @id @default(cuid())
+  type           String
+  subject        String
+  title          String
+  content        String
+  dueDate        DateTime?
+  teacher        String?
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  syncedAt       DateTime     @default(now())
+  teacherPostId  String?
+  teacherPost    TeacherPost? @relation(fields: [teacherPostId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([type])
+  @@index([teacherPostId])
+}
+
+model TeacherPost {
+  id          String        @id @default(cuid())
+  type        String
+  subject     String
+  title       String
+  content     String
+  dueDate     DateTime?
+  teacherName String
+  className   String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  pronoteItems PronoteItem[]
+
+  @@index([className])
+  @@index([type])
+}

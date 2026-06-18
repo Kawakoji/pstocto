@@ -1,0 +1,272 @@
+@import "https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap";
+@import "@fontsource/geist-sans";
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-hero-sub: hsl(var(--hero-sub));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: 0 0% 7%;
+  --foreground: 0 0% 96%;
+  --hero-sub: 0 0% 65%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 96%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 96%;
+  --primary: 234 89% 62%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 14%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 62%;
+  --accent: 0 0% 16%;
+  --accent-foreground: 0 0% 96%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 100% / 0.1;
+  --input: 0 0% 100% / 0.08;
+  --ring: 234 89% 62%;
+}
+
+html[data-theme="dark"],
+.dark {
+  --background: 0 0% 7%;
+  --foreground: 0 0% 96%;
+  --hero-sub: 0 0% 65%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 96%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 96%;
+  --primary: 234 89% 62%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 14%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 62%;
+  --accent: 0 0% 16%;
+  --accent-foreground: 0 0% 96%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 100% / 0.1;
+  --input: 0 0% 100% / 0.08;
+  --ring: 234 89% 62%;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --background: 0 0% 98%;
+  --foreground: 0 0% 9%;
+  --hero-sub: 0 0% 40%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 9%;
+  --primary: 234 89% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 0 0% 96%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 0% / 0.1;
+  --input: 0 0% 0% / 0.06;
+  --ring: 234 89% 55%;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Geist Sans", Arial, Helvetica, sans-serif;
+  }
+
+  html[data-density="compact"] body {
+    letter-spacing: -0.01em;
+  }
+
+  html[data-reduce-motion="true"] *,
+  html[data-reduce-motion="true"] *::before,
+  html[data-reduce-motion="true"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer utilities {
+  .font-general-sans {
+    font-family: "General Sans", "Geist Sans", Arial, Helvetica, sans-serif;
+  }
+
+  .liquid-glass {
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .fiche-panel {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    transform: translateY(-1px) scale(1.04);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0;
+    background: currentColor;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .revision-sheet-prose {
+    color: hsl(var(--foreground));
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .revision-sheet-prose > * + * {
+    margin-top: 1.1rem;
+  }
+
+  .revision-sheet-prose h1,
+  .revision-sheet-prose h2,
+  .revision-sheet-prose h3 {
+    font-family: "General Sans", "Geist Sans", Arial, Helvetica, sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .revision-sheet-prose h1 {
+    margin-top: 0;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .revision-sheet-prose h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 2.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.4rem;
+    font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+  }
+
+  .revision-sheet-prose h2::before {
+    content: "";
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: linear-gradient(to left, #6366f1, #a855f7, #fcd34d);
+  }
+
+  .revision-sheet-prose h3 {
+    margin-top: 1.6rem;
+    color: #fcd34d;
+    font-size: 1.2rem;
+  }
+
+  .revision-sheet-prose p {
+    color: hsl(var(--hero-sub));
+  }
+
+  .revision-sheet-prose strong {
+    color: hsl(var(--foreground));
+    font-weight: 700;
+  }
+
+  .revision-sheet-prose ul,
+  .revision-sheet-prose ol {
+    display: grid;
+    gap: 0.65rem;
+    margin-left: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .revision-sheet-prose li {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.035);
+    padding: 0.85rem 1rem 0.85rem 2.65rem;
+    color: hsl(var(--hero-sub));
+  }
+
+  .revision-sheet-prose li::before {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    left: 1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #fcd34d;
+  }
+
+  .revision-sheet-prose blockquote {
+    border-left: 3px solid #a855f7;
+    border-radius: 1rem;
+    background: rgba(168, 85, 247, 0.12);
+    padding: 1rem 1.2rem;
+    color: hsl(var(--foreground));
+  }
+
+  .revision-sheet-prose code {
+    border: 1px solid rgba(252, 211, 77, 0.2);
+    border-radius: 0.45rem;
+    background: rgba(252, 211, 77, 0.08);
+    padding: 0.12rem 0.35rem;
+    color: #fcd34d;
+  }
+}

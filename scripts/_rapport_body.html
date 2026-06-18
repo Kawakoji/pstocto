@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <title>Rapport PST — Octo Learn</title>
+  <style>/* Octo Learn — Rapport PST — mise en page professionnelle */
+
+/* Première page (garde) pleine ; contenu avec marges — pas de pages nommées (sinon fixed ne se répète pas) */
+@page :first {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 22mm 26mm 26mm 26mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10.5pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1e293b;
+  line-height: 1.55;
+  background: #fff;
+}
+
+/* ─── Page de garde (une page A4 exacte) ─── */
+.cover {
+  page-break-after: always;
+  break-after: page;
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #0f0a1f 0%, #1e1b4b 38%, #312e81 72%, #4c1d95 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-logo {
+  position: absolute;
+  top: 6mm;
+  right: 6mm;
+  width: 30mm;
+  height: auto;
+  z-index: 10;
+  object-fit: contain;
+}
+
+.cover-page-footer {
+  position: absolute;
+  bottom: 7mm;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+  z-index: 10;
+}
+
+.cover-top-bar {
+  flex: 0 0 5mm;
+  height: 5mm;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #fcd34d);
+}
+
+.cover-body {
+  flex: 1 1 auto;
+  height: calc(297mm - 5mm);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 22mm 26mm 18mm;
+  min-height: 0;
+}
+
+.cover-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8mm 0 10mm;
+  min-height: 0;
+}
+
+.cover-school {
+  font-size: 9pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 8mm;
+}
+
+.cover-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 4pt 14pt;
+  font-size: 9pt;
+  font-weight: 600;
+  margin-bottom: 12mm;
+  width: fit-content;
+}
+
+.cover-title {
+  font-size: 36pt;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 6pt;
+}
+
+.cover-title span {
+  background: linear-gradient(90deg, #a5b4fc, #c4b5fd, #fcd34d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cover-subtitle {
+  font-size: 12.5pt;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 150mm;
+  line-height: 1.5;
+  margin: 0 0 0;
+}
+
+.cover-meta-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 34mm 1fr;
+  gap: 5pt 12pt;
+  font-size: 10pt;
+  width: 100%;
+  max-width: 158mm;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10pt;
+  padding: 14pt 16pt;
+}
+
+.cover-meta-grid dt {
+  font-weight: 600;
+  color: #c4b5fd;
+  margin: 0;
+}
+
+.cover-meta-grid dd {
+  margin: 0;
+  color: #f1f5f9;
+}
+
+.cover-footer {
+  flex: 0 0 auto;
+  margin-top: 8mm;
+  padding-top: 8mm;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 8.5pt;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* ─── Corps du document ─── */
+.content {
+  padding: 0 0 12mm;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e0e7ff;
+  padding-bottom: 8pt;
+  margin-bottom: 14pt;
+  font-size: 8.5pt;
+  color: #64748b;
+}
+
+.page-header strong {
+  color: #4338ca;
+  font-weight: 700;
+}
+
+h1.chapter {
+  font-size: 20pt;
+  font-weight: 700;
+  color: #312e81;
+  margin: 0 0 12pt;
+  padding-bottom: 8pt;
+  border-bottom: 3px solid #6366f1;
+  page-break-after: avoid;
+}
+
+h2.section {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #4338ca;
+  margin: 16pt 0 8pt;
+  page-break-after: avoid;
+}
+
+h3.subsection {
+  font-size: 11pt;
+  font-weight: 600;
+  color: #1e40af;
+  margin: 12pt 0 6pt;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 8pt;
+  text-align: justify;
+  hyphens: auto;
+}
+
+ul, ol {
+  margin: 0 0 10pt;
+  padding-left: 18pt;
+}
+
+li {
+  margin-bottom: 4pt;
+}
+
+li::marker {
+  color: #6366f1;
+}
+
+.tech-list {
+  margin: 0 0 10pt;
+  padding-left: 18pt;
+  font-size: 10pt;
+}
+
+/* Résumé — cartes */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10pt;
+  margin: 12pt 0 16pt;
+}
+
+.summary-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #6366f1;
+  border-radius: 6pt;
+  padding: 10pt 12pt;
+  page-break-inside: avoid;
+}
+
+.summary-card.objectives { border-left-color: #8b5cf6; }
+.summary-card.methods { border-left-color: #0ea5e9; }
+.summary-card.results { border-left-color: #10b981; }
+.summary-card.conclusion { border-left-color: #f59e0b; }
+
+.summary-card h4 {
+  margin: 0 0 6pt;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 9.5pt;
+  text-align: left;
+  line-height: 1.45;
+}
+
+/* Tableaux */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 14pt;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+
+table.compact {
+  font-size: 8.5pt;
+}
+
+table.compact th,
+table.compact td {
+  padding: 6pt 8pt;
+}
+
+thead th {
+  background: linear-gradient(180deg, #eef2ff, #e0e7ff);
+  color: #312e81;
+  font-weight: 700;
+  text-align: left;
+  padding: 8pt 10pt;
+  border: 1px solid #c7d2fe;
+}
+
+tbody td {
+  padding: 7pt 10pt;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.status-ok {
+  color: #047857;
+  font-weight: 600;
+}
+
+.status-partial {
+  color: #b45309;
+  font-weight: 600;
+}
+
+/* Encadrés */
+.callout {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8pt;
+  padding: 10pt 14pt;
+  margin: 10pt 0 14pt;
+  font-size: 10pt;
+  line-height: 1.5;
+  page-break-inside: avoid;
+}
+
+.callout.continuity {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.callout.problem {
+  background: #faf5ff;
+  border-color: #e9d5ff;
+}
+
+.callout strong {
+  color: #4338ca;
+}
+
+/* Code */
+pre.architecture,
+pre.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8pt;
+  padding: 14pt 16pt;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  margin: 10pt 0 14pt;
+  page-break-inside: avoid;
+  border: 1px solid #334155;
+  white-space: pre-wrap;
+}
+
+code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 8.5pt;
+  background: #f1f5f9;
+  color: #7c3aed;
+  padding: 1pt 4pt;
+  border-radius: 3pt;
+}
+
+/* Grille fonctionnalités */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+  margin: 10pt 0 14pt;
+}
+
+.feature-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6pt;
+  padding: 8pt 10pt;
+  font-size: 9pt;
+  line-height: 1.45;
+  page-break-inside: avoid;
+}
+
+.feature-item strong {
+  display: block;
+  color: #4338ca;
+  margin-bottom: 3pt;
+  font-size: 9.5pt;
+}
+
+/* Comparaison architectures S3 / final */
+.arch-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10pt;
+  margin: 10pt 0 14pt;
+}
+
+.arch-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 8pt;
+  padding: 12pt 14pt;
+  font-size: 9pt;
+  line-height: 1.45;
+  page-break-inside: avoid;
+}
+
+.arch-box h4 {
+  margin: 0 0 6pt;
+  font-size: 10pt;
+  color: #4338ca;
+}
+
+.arch-box.s3 {
+  background: #faf5ff;
+  border-color: #e9d5ff;
+}
+
+.arch-box.final {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+/* Table des matières */
+.toc {
+  list-style: none;
+  padding: 0;
+  margin: 8pt 0 20pt;
+}
+
+.toc li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #cbd5e1;
+  padding: 5pt 0;
+  font-size: 10pt;
+}
+
+.toc li span.num {
+  color: #6366f1;
+  font-weight: 700;
+  min-width: 24pt;
+}
+
+/* Références */
+.ref-section {
+  margin-bottom: 12pt;
+}
+
+.ref-section h3 {
+  font-size: 10pt;
+  color: #475569;
+  margin-bottom: 6pt;
+}
+
+.ref-list {
+  margin: 0;
+  padding-left: 16pt;
+  font-size: 9pt;
+}
+
+.annex-list li {
+  margin-bottom: 6pt;
+}
+
+.thanks-box {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  border-radius: 10pt;
+  padding: 16pt 20pt;
+  margin-top: 10pt;
+  border: 1px solid #e0e7ff;
+  page-break-inside: avoid;
+}
+
+.individual-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8pt;
+  padding: 12pt 14pt;
+  margin: 10pt 0;
+  page-break-inside: avoid;
+}
+
+.individual-box h3 {
+  margin-top: 0;
+  color: #b45309;
+  font-size: 11pt;
+}
+
+/* Sauts de page — uniquement sections majeures */
+.page-break {
+  page-break-before: always;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+}
+
+/* Charge de travail */
+.hours-bar {
+  display: flex;
+  height: 8pt;
+  border-radius: 4pt;
+  overflow: hidden;
+  margin: 8pt 0 4pt;
+  background: #e2e8f0;
+}
+
+.hours-bar span {
+  display: block;
+  height: 100%;
+}
+
+.hours-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8pt 14pt;
+  font-size: 8pt;
+  color: #64748b;
+  margin-bottom: 10pt;
+}
+
+.hours-legend i {
+  display: inline-block;
+  width: 8pt;
+  height: 8pt;
+  border-radius: 2pt;
+  margin-right: 4pt;
+  vertical-align: middle;
+}
+
+/* Corps PDF : marges gérées par Playwright header/footer */
+@page { margin: 0; size: A4 portrait; }
+@page :first { margin: 0; }
+</style>
+</head>
+<body>
+<div class="content">
+
+<div class="page-header"><strong>Octo Learn</strong><span>Résumé exécutif</span></div>
+<h1 class="chapter">Résumé exécutif</h1>
+
+<div class="summary-grid">
+  <div class="summary-card objectives">
+    <h4>Objectif (rapport S3 → final)</h4>
+    <p>Le rapport intermédiaire posait un <strong>Hub API</strong> et des modules IA « prêts à recevoir ». Ce rapport final documente leur <strong>branchement effectif</strong> : fiches, flashcards, SRS, Pronote simulé, statistiques — dans un prototype Next.js démontrable en soutenance.</p>
+  </div>
+  <div class="summary-card methods">
+    <h4>Méthodologie</h4>
+    <p>Même démarche qu’en S3 : agile par briques (squelette → muscles → cerveau → recette), 280 h, Git/Trello/Drive. Stack consolidée : <strong>Next.js 15</strong>, <strong>Prisma/SQLite</strong>, <strong>Ollama</strong> (inférence locale, repli démo).</p>
+  </div>
+  <div class="summary-card results">
+    <h4>Résultats techniques</h4>
+    <p>SM-2 implémenté ; génération JSON <code>{front, back, hint}</code> ; auth PBKDF2 ; 15+ Server Actions ; exports PDF/CSV/Anki ; human-in-the-loop (édition fiches/cartes).</p>
+  </div>
+  <div class="summary-card conclusion">
+    <h4>Conclusion</h4>
+    <p>Pas d’incohérence avec le S3 : l’architecture distribuée reste la <strong>cible</strong> ; le monolithe est un <strong>arbitrage MVP</strong> de la phase 4 (intégration/recette), comme le prévoyait le principe MVP du rapport S3.</p>
+  </div>
+</div>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Table des matières</span></div>
+<div class="page-break"></div>
+<h1 class="chapter">Table des matières</h1>
+<ol class="toc">
+  <li><span class="num">1.</span> Introduction & continuité S3</li>
+  <li><span class="num">2.</span> État de l’art</li>
+  <li><span class="num">3.</span> Méthodologie & planification</li>
+  <li><span class="num">4.</span> Architecture & stack technique</li>
+  <li><span class="num">5.</span> Modèle de données (MCD / Prisma)</li>
+  <li><span class="num">6.</span> Modules fonctionnels détaillés</li>
+  <li><span class="num">7.</span> Intelligence artificielle & pipeline</li>
+  <li><span class="num">8.</span> Répétition espacée (SM-2)</li>
+  <li><span class="num">9.</span> Sécurité, RGPD & risques</li>
+  <li><span class="num">10.</span> Résultats & démonstration</li>
+  <li><span class="num">11.</span> Conclusion & perspectives</li>
+  <li><span class="num">12.</span> Références, annexes, partie individualisée</li>
+</ol>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 1 — Introduction</span></div>
+<div class="page-break"></div>
+<h1 class="chapter">1. Introduction et continuité avec le rapport S3</h1>
+
+<h2 class="section">1.1 Contexte (aligné rapport intermédiaire)</h2>
+<p>Comme décrit en S3, le paysage éducatif est <strong>fragmenté</strong> (Pronote, PDF, Quizlet/Anki) et l’IA générative est freinée par les <strong>coûts d’API</strong> et la <strong>souveraineté des données</strong>. Octo Learn vise un écosystème <strong>souverain</strong> : plateforme mère + modules intelligents transformant les cours en outils de mémorisation (rappel actif, répétition espacée).</p>
+
+<h2 class="section">1.2 Ce que le rapport S3 avait livré (décembre 2025)</h2>
+<ul class="tech-list">
+  <li><strong>Conduite :</strong> approche agile, rejet de l’effet tunnel, phases squelette / muscles / cerveau.</li>
+  <li><strong>Architecture cible :</strong> Frontend SPA, Core API REST (PostgreSQL), Worker IA (inférence Mistral/LoRA).</li>
+  <li><strong>Pipeline IA cible :</strong> PDF → OCR → modèle fine-tuné (LoRA) → JSON <code>question/réponse</code>.</li>
+  <li><strong>MCD :</strong> Users, Schools, Classes, Decks, Cards avec attributs SM-2 (<code>interval</code>, <code>repetition</code>, <code>easeFactor</code>, <code>nextReviewDate</code>).</li>
+  <li><strong>Conclusion S3 :</strong> socle opérationnel type Pronote, « tuyauterie » prête ; modules IA pas encore interconnectés.</li>
+</ul>
+
+<h2 class="section">1.3 Ce que ce rapport final apporte (phase 4 — intégration)</h2>
+<div class="callout continuity">
+  <strong>Continuité explicite :</strong> le présent document ne contredit pas le S3. Il décrit la <strong>réalisation de la phase 4</strong> (Mars–Mai 2026) : connexion des modules IA et du parcours élève dans un <strong>monorepo Next.js</strong>, choix MVP cohérent avec le tableau risques du S3 (surcharge solo, quantization, human-in-the-loop, privacy by design).
+</div>
+
+<div class="arch-compare">
+  <div class="arch-box s3">
+    <h4>Architecture visée (rapport S3)</h4>
+    <p>3 dépôts Git (backend, frontend, ai) · API REST · PostgreSQL · Worker IA Docker · LoRA Mistral 7B · Swagger</p>
+  </div>
+  <div class="arch-box final">
+    <h4>Prototype final (soutenance)</h4>
+    <p>Monorepo <code>flashmaster</code> · Next.js 15 App Router · Server Actions · SQLite · Ollama local · Prompts JSON · Fallback <code>demo-ai.ts</code></p>
+  </div>
+</div>
+
+<h2 class="section">1.4 Problématique</h2>
+<div class="callout problem">
+  <strong>Problématique :</strong> Finaliser un prototype web démontrable reliant usages scolaires (Pronote), génération IA et SM-2, avec correction des erreurs IA et confidentialité des données — en poursuivant la vision du S3 sans bloquer la soutenance sur l’infra distribuée.
+</div>
+
+<h2 class="section">1.5 Objectifs — bilan</h2>
+<table class="compact">
+  <thead><tr><th>Objectif</th><th>Engagement S3</th><th>Réalisation finale</th></tr></thead>
+  <tbody>
+    <tr><td>Hub / socle</td><td>Plateforme mère + endpoints</td><td class="status-ok">Next.js + Prisma + actions métier</td></tr>
+    <tr><td>Module IA</td><td>Worker + JSON Q/R</td><td class="status-ok">Ollama + schémas JSON + repli</td></tr>
+    <tr><td>SM-2</td><td>Champs sur Card</td><td class="status-ok"><code>srs.ts</code> + ReviewLog</td></tr>
+    <tr><td>Pronote</td><td>Intégration ENT</td><td class="status-partial">Simulation réaliste (pas d’API Index)</td></tr>
+    <tr><td>LoRA</td><td>Fine-tuning Mistral</td><td class="status-partial">R&D S3 ; inférence par prompts en démo</td></tr>
+    <tr><td>Human-in-the-loop</td><td>Validation enseignant</td><td class="status-ok">Édition élève + preview cartes</td></tr>
+  </tbody>
+</table>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 2 — État de l’art</span></div>
+<h1 class="chapter">2. État de l’art</h1>
+<p>Reprise des références du S3 (Ebbinghaus, Dunlosky, Duolingo/Quizlet, Clean Architecture, LoRA/Hugging Face) avec application directe dans le code livré.</p>
+<table class="compact">
+  <thead><tr><th>Concept</th><th>Référence</th><th>Implémentation Octo Learn</th></tr></thead>
+  <tbody>
+    <tr><td>Oubli & espacement</td><td>Ebbinghaus ; SuperMemo SM-2</td><td><code>calculateSRS()</code> dans <code>src/lib/srs.ts</code></td></tr>
+    <tr><td>Rappel actif</td><td>Dunlosky et al., 2013</td><td>Cartes Q/R, mode réponse tapée, QCM</td></tr>
+    <tr><td>Gamification</td><td>Duolingo, Quizlet</td><td>Badges, streak, objectif hebdomadaire</td></tr>
+    <tr><td>IA frugale</td><td>LoRA (Hu et al., 2021)</td><td>Ollama local ; LoRA = perspective post-MVP</td></tr>
+    <tr><td>Découplage</td><td>Clean Architecture</td><td><code>actions/</code> · <code>lib/</code> · <code>components/</code></td></tr>
+  </tbody>
+</table>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 3 — Méthodologie</span></div>
+<h1 class="chapter">3. Méthodologie et planification</h1>
+
+<h2 class="section">3.1 Démarche (identique au S3)</h2>
+<ol>
+  <li><strong>Squelette</strong> — Auth, Prisma, layout, schéma Card avec SM-2.</li>
+  <li><strong>Muscles</strong> — CRUD decks/cartes, fiches Markdown, pages métier.</li>
+  <li><strong>Cerveau</strong> — Client Ollama, <code>demo-ai.ts</code>, Pronote simulé, conversion fiche→deck.</li>
+  <li><strong>Recette</strong> — Stats, badges, QCM/examen, PWA, édition IA, seed démo, tests soutenance.</li>
+</ol>
+
+<h2 class="section">3.2 Organisation & outils (rapport S3)</h2>
+<p>Projet en <strong>autonomie</strong> — HAMADI Adam, équipe 24H, mentor <strong>DAOUDI Abdelrhani</strong>. Outils : Git/Gitflow, Trello (Kanban), Google Drive, Cursor/VS Code, Prisma Studio. Dépôts multiples S3 consolidés en un monorepo pour la démo (réduction complexité déploiement, sans abandon de la modularité logique).</p>
+
+<h2 class="section">3.3 Gantt — 4 phases (inchangé, 280 h)</h2>
+<table class="compact">
+  <thead><tr><th>Phase</th><th>Période</th><th>Prévu S3</th><th>Livré</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Sept.–Oct. 2025</td><td>Plateforme mère, classes</td><td>Auth, schéma, UI de base</td></tr>
+    <tr><td>2</td><td>Nov.–Déc. 2025</td><td>MCD, design, serveur</td><td>Rapport intermédiaire S3</td></tr>
+    <tr><td>3</td><td>Jan.–Fév. 2026</td><td>Dataset, LoRA, UI élève</td><td>Ollama, fiches, SRS, decks</td></tr>
+    <tr><td>4</td><td>Mars–Mai 2026</td><td>API, tests, rapport</td><td>Pronote démo, stats, exports, PDF rapport</td></tr>
+  </tbody>
+</table>
+<div class="hours-bar">
+  <span style="width:14.3%;background:#8b5cf6"></span>
+  <span style="width:32.1%;background:#6366f1"></span>
+  <span style="width:35.7%;background:#0ea5e9"></span>
+  <span style="width:17.9%;background:#f59e0b"></span>
+</div>
+<div class="hours-legend">
+  <span><i style="background:#8b5cf6"></i>Conception 40 h</span>
+  <span><i style="background:#6366f1"></i>Dev plateforme 90 h</span>
+  <span><i style="background:#0ea5e9"></i>R&D IA 100 h</span>
+  <span><i style="background:#f59e0b"></i>Gestion & rédaction 50 h</span>
+</div>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 4 — Architecture</span></div>
+<div class="page-break"></div>
+<h1 class="chapter">4. Architecture et stack technique</h1>
+
+<h2 class="section">4.1 Stack logicielle</h2>
+<table class="compact">
+  <thead><tr><th>Couche</th><th>Technologie</th><th>Version / rôle</th></tr></thead>
+  <tbody>
+    <tr><td>Runtime</td><td>Node.js</td><td>Exécution serveur Next.js</td></tr>
+    <tr><td>Framework</td><td>Next.js (App Router)</td><td>15.5 — SSR, Server Actions, routes <code>/decks</code>, <code>/fiche</code>, <code>/pronote</code></td></tr>
+    <tr><td>UI</td><td>React</td><td>19 — composants client (sessions révision, édition)</td></tr>
+    <tr><td>Langage</td><td>TypeScript</td><td>5.8 — typage Prisma & actions</td></tr>
+    <tr><td>ORM</td><td>Prisma</td><td>6.6 — migrations, client typé</td></tr>
+    <tr><td>Base</td><td>SQLite</td><td><code>prisma/dev.db</code> — fichier portable pour démo</td></tr>
+    <tr><td>Styles</td><td>Tailwind CSS</td><td>4.x — design system Octo Learn</td></tr>
+    <tr><td>IA</td><td>Ollama</td><td>API HTTP locale — modèle configurable</td></tr>
+    <tr><td>PDF fiches</td><td>PDFKit</td><td>Export route <code>/fiche/[id]/pdf</code></td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">4.2 Architecture logique (couches)</h2>
+<pre class="architecture">┌─────────────────────────────────────────────────────────┐
+│  Navigateur (PWA manifest, préférences localStorage)     │
+└───────────────────────────┬─────────────────────────────┘
+                            ▼
+┌─────────────────────────────────────────────────────────┐
+│  Next.js 15 — App Router (src/app)                       │
+│  · Pages serveur : données Prisma + auth                 │
+│  · Composants client : review-session, card-item, etc.   │
+└───────────────────────────┬─────────────────────────────┘
+                            ▼
+┌─────────────────────────────────────────────────────────┐
+│  Server Actions (src/lib/actions/*)                      │
+│  auth · deck · card · revision-sheet · pronote · badge   │
+└───────────────────────────┬─────────────────────────────┘
+                            ▼
+┌──────────────────────┐  ┌──────────────────────────────┐
+│  Services métier      │  │  IA                           │
+│  srs.ts · stats.ts    │  │  ai-flashcards.ts · demo-ai  │
+│  auth.ts · learning   │  │  ollama-client.ts             │
+└───────────┬──────────┘  └──────────────┬───────────────┘
+            ▼                            ▼
+     ┌─────────────┐              ┌─────────────┐
+     │ Prisma ORM  │              │ Ollama      │
+     │ SQLite      │              │ (localhost) │
+     └─────────────┘              └─────────────┘</pre>
+
+<h2 class="section">4.3 Arborescence projet (extraits)</h2>
+<pre class="code-block">src/
+  app/           → pages (decks, fiche, pronote, statistics, login…)
+  components/    → UI (home-hero, review-session, revision-sheet-card…)
+  lib/
+    actions/     → Server Actions (mutations serveur)
+    srs.ts       → algorithme SM-2
+    demo-ai.ts   → façade IA + fallback démo
+    ai-flashcards.ts → prompts Ollama + parsing JSON
+prisma/
+  schema.prisma  → MCD
+  seed.ts        → compte demo@octolearn.fr + données SVT</pre>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 5 — MCD</span></div>
+<h1 class="chapter">5. Modèle de données (MCD Prisma)</h1>
+<p>Le MCD du S3 (Users, Schools, Classes, Decks, Cards + SM-2) est <strong>implémenté et étendu</strong> pour le MVP élève : entités Pronote et gamification ajoutées ; tables Schools/Classes reportées (hors scope démo).</p>
+
+<table class="compact">
+  <thead><tr><th>Modèle</th><th>Champs principaux</th><th>Rôle technique</th></tr></thead>
+  <tbody>
+    <tr><td><strong>User</strong></td><td>email, passwordHash, passwordSalt, weeklyGoal, pronoteConnectedAt, pronoteEnt</td><td>Auth ; lien decks/fiches ; état Pronote simulé</td></tr>
+    <tr><td><strong>Deck</strong></td><td>name, description, subject, level, chapter, userId</td><td>Paquet de cartes ; filtrage par utilisateur</td></tr>
+    <tr><td><strong>Card</strong></td><td>front, back, hint, interval, repetition, easeFactor, nextReviewDate</td><td>Contenu + état SM-2 (comme MCD S3)</td></tr>
+    <tr><td><strong>RevisionSheet</strong></td><td>title, topic, content (Markdown), subject, level, chapter</td><td>Fiche IA éditable</td></tr>
+    <tr><td><strong>ReviewLog</strong></td><td>cardId, rating, reviewedAt</td><td>Historique pour stats & streak</td></tr>
+    <tr><td><strong>PronoteItem</strong></td><td>type, subject, title, content, dueDate, teacher, userId</td><td>Devoirs/cours synchronisés (démo)</td></tr>
+    <tr><td><strong>UserBadge</strong></td><td>badgeId, earnedAt, userId</td><td>Gamification (ex. first_sheet)</td></tr>
+  </tbody>
+</table>
+<p>Index Prisma sur <code>userId</code>, <code>deckId</code>, <code>nextReviewDate</code> pour requêtes « cartes dues » performantes.</p>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 6 — Modules</span></div>
+<h1 class="chapter">6. Modules fonctionnels — description technique</h1>
+
+<h2 class="section">6.1 Authentification</h2>
+<p>Mots de passe : <strong>PBKDF2</strong> (120 000 itérations, SHA-512, sel aléatoire 16 octets). Session : cookie <code>octocard_session</code> signé <strong>HMAC-SHA256</strong> (payload JSON userId + exp, 30 jours). Vérification timing-safe (<code>timingSafeEqual</code>). Actions : <code>signUpAction</code>, <code>signInAction</code>, <code>logoutAction</code>.</p>
+
+<h2 class="section">6.2 Server Actions (inventaire)</h2>
+<table class="compact">
+  <thead><tr><th>Domaine</th><th>Actions</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td>Auth</td><td>signUp, signIn, logout</td><td>Cookie session, hash mot de passe</td></tr>
+    <tr><td>Deck</td><td>getDecks, createDeck, updateDeck, deleteDeck</td><td>CRUD + scope userId</td></tr>
+    <tr><td>Card</td><td>createCard, updateCard, deleteCard, reviewCard</td><td>CRUD + mise à jour SM-2</td></tr>
+    <tr><td>Fiche</td><td>createRevisionSheet, updateRevisionSheet, deleteRevisionSheet, convertSheet…</td><td>CRUD Markdown + conversion deck</td></tr>
+    <tr><td>IA</td><td>createDeckWithAI, addCardsWithAI</td><td>Génération via demo-ai → Ollama</td></tr>
+    <tr><td>Pronote</td><td>connectPronote, resync, generateFiche/FlashcardsFromItem</td><td>Sync démo + pipeline contenu</td></tr>
+    <tr><td>Badges</td><td>awardBadge, checkAndAwardBadges, updateWeeklyGoal</td><td>Gamification</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">6.3 Module Pronote (simulation)</h2>
+<p>Conforme au constat S3 (pas d’API publique Index Éducation). Flux : <code>connectPronoteAction</code> enregistre ENT/identifiant (démo) → <code>syncDemoPronoteItems</code> injecte devoirs/cours depuis <code>pronote-demo-data.ts</code> → l’élève déclenche <code>generateFicheFromPronoteItemAction</code> ou génération flashcards. Les données restent en SQLite locale (privacy by design S3).</p>
+
+<h2 class="section">6.4 Fiches & conversion flashcards</h2>
+<p>Fiche : contenu <strong>Markdown</strong> stocké en base ; rendu <code>react-markdown</code> ; export PDF serveur. Conversion : <code>generateCardsPreviewAction</code> appelle l’IA → <code>SheetConvertPreview</code> (édition client) → <code>convertSheetWithCardsAction</code> persiste Deck + Cards. Édition post-IA : <code>RevisionSheetCard</code>, <code>CardItem</code> (human-in-the-loop S3).</p>
+
+<h2 class="section">6.5 Révision, QCM, examen, exports</h2>
+<div class="feature-grid">
+  <div class="feature-item"><strong>review-session.tsx</strong>Filtres due/all ; notes Again/Hard/Good/Easy ; mode texte + indice</div>
+  <div class="feature-item"><strong>quiz-session / exam-session</strong>Entraînement alternatif sur le même deck</div>
+  <div class="feature-item"><strong>Exports</strong>CSV & Anki (<code>/decks/[id]/export</code>) ; PDF fiche</div>
+  <div class="feature-item"><strong>statistics</strong>getLearningStats : streak, taux succès, graph 7 j</div>
+</div>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 7 — IA</span></div>
+<h1 class="chapter">7. Intelligence artificielle et pipeline</h1>
+
+<h2 class="section">7.1 Comparaison pipeline S3 vs livré</h2>
+<table class="compact">
+  <thead><tr><th>Étape (S3)</th><th>Implémentation finale</th><th>Détail technique</th></tr></thead>
+  <tbody>
+    <tr><td>Entrée PDF + OCR</td><td>Texte source + items Pronote</td><td>Collage manuel ou contenu sync démo</td></tr>
+    <tr><td>Fine-tuning LoRA Mistral</td><td>Prompt engineering</td><td>R&D S3 ; non bloquant pour soutenance</td></tr>
+    <tr><td>Inférence</td><td>Ollama <code>ollamaChat</code></td><td>Format JSON optionnel (schema deck/cards)</td></tr>
+    <tr><td>Sortie</td><td><code>{ front, back, hint? }</code></td><td>Normalisation <code>normalizeCardsFixed</code></td></tr>
+    <tr><td>Repli</td><td><code>demo-ai.ts</code></td><td>Si Ollama down : jeux SVT en seed</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">7.2 Prompts & contraintes JSON</h2>
+<p>Système deck : expert pédagogie, réponse <strong>uniquement JSON</strong> (<code>deckName</code>, <code>description</code>, <code>cards[]</code>). Schéma imposé via paramètre <code>format</code> Ollama quand supporté. Parsing robuste : <code>parseJsonFromModel</code> (JSON direct ou bloc markdown). Limite : 3–40 cartes par requête. Fiches : génération Markdown structuré (titres, listes) pour révision longue.</p>
+
+<h2 class="section">7.3 Quantization & matériel (rapport S3)</h2>
+<p>Le S3 documentait la quantization 4-bit (GGUF) pour faire tourner l’inférence sur PC portable. Le prototype utilise des <strong>modèles Ollama légers</strong> (même philosophie : pas de GPU cloud obligatoire, coût infra nul en démo).</p>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 8 — SM-2</span></div>
+<h1 class="chapter">8. Répétition espacée — algorithme SM-2</h1>
+<p>Implémentation conforme au MCD S3 : chaque <code>Card</code> porte l’état mémorisation.</p>
+
+<h2 class="section">8.1 Mapping qualité</h2>
+<table class="compact">
+  <thead><tr><th>Note UI</th><th>Qualité SM-2</th><th>Comportement</th></tr></thead>
+  <tbody>
+    <tr><td>Again</td><td>0</td><td>répétition=0, interval=0, revue &lt; 1 min</td></tr>
+    <tr><td>Hard</td><td>3</td><td>incrément selon règles SM-2</td></tr>
+    <tr><td>Good</td><td>4</td><td>intervalle croissant × easeFactor</td></tr>
+    <tr><td>Easy</td><td>5</td><td>intervalle maximal, EF augmenté</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section">8.2 Règles implémentées (<code>srs.ts</code>)</h2>
+<ul class="tech-list">
+  <li>Si qualité &lt; 3 : reset <code>repetition</code> et <code>interval</code>.</li>
+  <li>Sinon : 1ᵉʳ succès → 1 jour ; 2ᵉ → 6 jours ; ensuite <code>interval × easeFactor</code> (arrondi).</li>
+  <li><code>easeFactor</code> ajusté selon formule SM-2, plancher 1,3.</li>
+  <li><code>reviewCard</code> persiste carte + <code>ReviewLog</code> pour statistiques.</li>
+</ul>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 9 — Sécurité</span></div>
+<h1 class="chapter">9. Sécurité, RGPD et risques (tableau S3 enrichi)</h1>
+<table class="compact">
+  <thead><tr><th>Risque (S3)</th><th>Solution S3</th><th>Mise en œuvre finale</th></tr></thead>
+  <tbody>
+    <tr><td>Surcharge solo</td><td>MVP</td><td>Priorité fiches + SRS ; agenda reporté</td></tr>
+    <tr><td>Coût calcul IA</td><td>Quantization 4-bit</td><td>Ollama local, modèles légers</td></tr>
+    <tr><td>Hallucinations</td><td>Humain dans la boucle</td><td>Édition fiche + preview cartes</td></tr>
+    <tr><td>Fuite données</td><td>Privacy by design</td><td>SQLite locale ; seul texte cours vers Ollama</td></tr>
+    <tr><td>Pas API Pronote</td><td>—</td><td><code>PronoteItem</code> démo + documentation transparente</td></tr>
+    <tr><td>Conflits dev Next</td><td>—</td><td>Un processus <code>npm run dev</code>, purge <code>.next</code></td></tr>
+  </tbody>
+</table>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 10 — Résultats</span></div>
+<div class="page-break"></div>
+<h1 class="chapter">10. Résultats et démonstration</h1>
+
+<h2 class="section">10.1 Scénario de soutenance (8 étapes)</h2>
+<ol>
+  <li>Connexion <code>demo@octolearn.fr</code> / <code>demo12345</code> (seed Prisma).</li>
+  <li>Accueil → parcours guidé (optionnel).</li>
+  <li><strong>/pronote</strong> — sync → génération fiche IA sur un devoir SVT.</li>
+  <li><strong>/fiche</strong> — édition Markdown → export PDF.</li>
+  <li>Conversion → preview cartes éditable → deck créé.</li>
+  <li><strong>/decks/[id]/review</strong> — SRS, logs, échéances.</li>
+  <li><strong>/statistics</strong> — streak, objectif hebdo, badges.</li>
+  <li>Export CSV/Anki — <code>npm run build</code> OK.</li>
+</ol>
+
+<h2 class="section">10.2 Critères grille ESIEA — couverture</h2>
+<p>Introduction/contexte/objectifs, démarche Gantt 280 h, résultats techniques détaillés, risques/solutions reprises du S3, conclusion/perspectives, partie individualisée avec charge horaire — alignés grille rapport final PST 2A 2026.</p>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Ch. 11 — Conclusion</span></div>
+<h1 class="chapter">11. Conclusion et perspectives</h1>
+<p>Le rapport S3 concluait : <em>« les modules IA ne sont pas encore interconnectés, mais la tuyauterie est prête »</em>. Ce rapport final démontre que <strong>l’interconnexion est réalisée</strong> dans un prototype cohérent, démontrable, et fidèle aux principes du S3 (souveraineté, SM-2, human-in-the-loop, MVP).</p>
+<p><strong>Perspectives :</strong> réaligner le déploiement sur l’architecture Hub (PostgreSQL, API REST, worker IA Docker) ; entraîner LoRA sur corpus validés ; API Pronote si partenariat ; pilote lycée avec mesure d’efficacité (rappel actif vs relecture).</p>
+
+
+<div class="page-header"><strong>Octo Learn</strong><span>Références & annexes</span></div>
+<div class="page-break"></div>
+<h1 class="chapter">12. Références bibliographiques</h1>
+<div class="ref-section"><h3>Pédagogie & cognition</h3>
+<ol class="ref-list"><li>Ebbinghaus (1885). <em>Über das Gedächtnis</em>.</li><li>Dunlosky et al. (2013). Effective Learning Techniques.</li><li>SuperMemo — SM-2. supermemo.com</li></ol></div>
+<div class="ref-section"><h3>Architecture & dev</h3>
+<ol class="ref-list" start="4"><li>Martin. <em>Clean Architecture</em>.</li><li>Next.js, React, Prisma — documentation officielle.</li></ol></div>
+<div class="ref-section"><h3>IA</h3>
+<ol class="ref-list" start="6"><li>Vaswani et al. (2017). Attention Is All You Need.</li><li>Hu et al. (2021). LoRA.</li><li>Hugging Face ; Ollama.</li></ol></div>
+<div class="ref-section"><h3>Réglementation</h3>
+<ol class="ref-list" start="9"><li>Index Éducation — Pronote.</li><li>RGPD (UE) 2016/679.</li></ol></div>
+
+<h1 class="chapter">13. Annexes</h1>
+<ul class="annex-list">
+  <li><strong>A</strong> — Captures (accueil, Pronote, fiche, deck, SRS, stats)</li>
+  <li><strong>B</strong> — <code>prisma/schema.prisma</code> complet</li>
+  <li><strong>C</strong> — <code>npm install</code> · <code>npx prisma db push</code> · <code>npm run db:seed</code> · <code>npm run dev</code></li>
+  <li><strong>D</strong> — CR mentor M. DAOUDI (signés) — obligatoire</li>
+  <li><strong>E</strong> — Gantt + rapport S3 <em>Equipe 24H_Classe24_Rapport fin S3_PST2A_2025-2026</em></li>
+</ul>
+
+<h1 class="chapter">14. Remerciements</h1>
+<div class="thanks-box">
+  <p>Remerciements à <strong>M. DAOUDI Abdelrhani</strong> (mentor), à l’<strong>ESIEA</strong> et au PST 2A Classe 24.</p>
+</div>
+
+<h1 class="chapter">15. Partie individualisée — HAMADI Adam</h1>
+<div class="individual-box">
+  <p><strong>Rôle :</strong> Chef de projet & développeur Full-Stack / IA (projet solo, équipe 24H).</p>
+  <p><strong>Domaines :</strong> architecture Next/Prisma, SM-2, intégration Ollama, module Pronote simulé, UX Octo Learn, DevOps démo, rédaction rapports S3 et final.</p>
+  <p><strong>Difficultés :</strong> context switching front/IA ; fiabilité IA (résolu par édition) ; arbitrage architecture distribuée S3 vs monolithe — documenté explicitement pour éviter toute incohérence jury.</p>
+  <p><strong>Enseignements :</strong> architecture & données avant volume de code ; 80 % du travail IA = préparation données/prompts (confirmé S3) ; autogestion sur 280 h.</p>
+  <p><strong>Charge :</strong> 280 h — 40 h conception · 90 h dev · 100 h R&D IA · 50 h gestion/rédaction.</p>
+</div>
+
+</div>
+
+</body>
+</html>

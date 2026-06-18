@@ -1,0 +1,579 @@
+/* Octo Learn — Rapport PST — mise en page professionnelle */
+
+/* Page de garde : A4 pleine, sans marge */
+@page cover {
+  size: A4 portrait;
+  margin: 0;
+}
+
+/* Contenu : marges confortables */
+@page content {
+  size: A4 portrait;
+  margin: 22mm 26mm 26mm 26mm;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 22mm 26mm 26mm 26mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10.5pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1e293b;
+  line-height: 1.55;
+  background: #fff;
+}
+
+/* Logo ESIEA — répété sur chaque page à l’impression (position fixed Chromium) */
+.page-logo {
+  position: fixed;
+  top: 6mm;
+  right: 6mm;
+  width: 30mm;
+  height: auto;
+  z-index: 1000;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+@media print {
+  .page-logo {
+    position: fixed;
+    top: 6mm;
+    right: 6mm;
+  }
+}
+
+/* Pied de page — répété sur chaque page */
+.page-footer {
+  position: fixed;
+  bottom: 7mm;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #475569;
+  text-shadow: 0 0 4px #fff, 0 0 8px #fff;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+@media print {
+  .page-footer {
+    position: fixed;
+    bottom: 7mm;
+  }
+}
+
+/* ─── Page de garde (une page A4 exacte) ─── */
+.cover {
+  page: cover;
+  page-break-after: always;
+  break-after: page;
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #0f0a1f 0%, #1e1b4b 38%, #312e81 72%, #4c1d95 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-top-bar {
+  flex: 0 0 5mm;
+  height: 5mm;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #fcd34d);
+}
+
+.cover-body {
+  flex: 1 1 auto;
+  height: calc(297mm - 5mm);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 22mm 26mm 18mm;
+  min-height: 0;
+}
+
+.cover-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8mm 0 10mm;
+  min-height: 0;
+}
+
+.cover-school {
+  font-size: 9pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 8mm;
+}
+
+.cover-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 4pt 14pt;
+  font-size: 9pt;
+  font-weight: 600;
+  margin-bottom: 12mm;
+  width: fit-content;
+}
+
+.cover-title {
+  font-size: 36pt;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 6pt;
+}
+
+.cover-title span {
+  background: linear-gradient(90deg, #a5b4fc, #c4b5fd, #fcd34d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cover-subtitle {
+  font-size: 12.5pt;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 150mm;
+  line-height: 1.5;
+  margin: 0 0 0;
+}
+
+.cover-meta-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 34mm 1fr;
+  gap: 5pt 12pt;
+  font-size: 10pt;
+  width: 100%;
+  max-width: 158mm;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10pt;
+  padding: 14pt 16pt;
+}
+
+.cover-meta-grid dt {
+  font-weight: 600;
+  color: #c4b5fd;
+  margin: 0;
+}
+
+.cover-meta-grid dd {
+  margin: 0;
+  color: #f1f5f9;
+}
+
+.cover-footer {
+  flex: 0 0 auto;
+  margin-top: 8mm;
+  padding-top: 8mm;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 8.5pt;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* ─── Corps du document ─── */
+.content {
+  page: content;
+  padding: 0 0 12mm;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e0e7ff;
+  padding-bottom: 8pt;
+  margin-bottom: 14pt;
+  font-size: 8.5pt;
+  color: #64748b;
+}
+
+.page-header strong {
+  color: #4338ca;
+  font-weight: 700;
+}
+
+h1.chapter {
+  font-size: 20pt;
+  font-weight: 700;
+  color: #312e81;
+  margin: 0 0 12pt;
+  padding-bottom: 8pt;
+  border-bottom: 3px solid #6366f1;
+  page-break-after: avoid;
+}
+
+h2.section {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #4338ca;
+  margin: 16pt 0 8pt;
+  page-break-after: avoid;
+}
+
+h3.subsection {
+  font-size: 11pt;
+  font-weight: 600;
+  color: #1e40af;
+  margin: 12pt 0 6pt;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 8pt;
+  text-align: justify;
+  hyphens: auto;
+}
+
+ul, ol {
+  margin: 0 0 10pt;
+  padding-left: 18pt;
+}
+
+li {
+  margin-bottom: 4pt;
+}
+
+li::marker {
+  color: #6366f1;
+}
+
+.tech-list {
+  margin: 0 0 10pt;
+  padding-left: 18pt;
+  font-size: 10pt;
+}
+
+/* Résumé — cartes */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10pt;
+  margin: 12pt 0 16pt;
+}
+
+.summary-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #6366f1;
+  border-radius: 6pt;
+  padding: 10pt 12pt;
+  page-break-inside: avoid;
+}
+
+.summary-card.objectives { border-left-color: #8b5cf6; }
+.summary-card.methods { border-left-color: #0ea5e9; }
+.summary-card.results { border-left-color: #10b981; }
+.summary-card.conclusion { border-left-color: #f59e0b; }
+
+.summary-card h4 {
+  margin: 0 0 6pt;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 9.5pt;
+  text-align: left;
+  line-height: 1.45;
+}
+
+/* Tableaux */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 14pt;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+
+table.compact {
+  font-size: 8.5pt;
+}
+
+table.compact th,
+table.compact td {
+  padding: 6pt 8pt;
+}
+
+thead th {
+  background: linear-gradient(180deg, #eef2ff, #e0e7ff);
+  color: #312e81;
+  font-weight: 700;
+  text-align: left;
+  padding: 8pt 10pt;
+  border: 1px solid #c7d2fe;
+}
+
+tbody td {
+  padding: 7pt 10pt;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.status-ok {
+  color: #047857;
+  font-weight: 600;
+}
+
+.status-partial {
+  color: #b45309;
+  font-weight: 600;
+}
+
+/* Encadrés */
+.callout {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8pt;
+  padding: 10pt 14pt;
+  margin: 10pt 0 14pt;
+  font-size: 10pt;
+  line-height: 1.5;
+  page-break-inside: avoid;
+}
+
+.callout.continuity {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.callout.problem {
+  background: #faf5ff;
+  border-color: #e9d5ff;
+}
+
+.callout strong {
+  color: #4338ca;
+}
+
+/* Code */
+pre.architecture,
+pre.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8pt;
+  padding: 14pt 16pt;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  margin: 10pt 0 14pt;
+  page-break-inside: avoid;
+  border: 1px solid #334155;
+  white-space: pre-wrap;
+}
+
+code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 8.5pt;
+  background: #f1f5f9;
+  color: #7c3aed;
+  padding: 1pt 4pt;
+  border-radius: 3pt;
+}
+
+/* Grille fonctionnalités */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+  margin: 10pt 0 14pt;
+}
+
+.feature-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6pt;
+  padding: 8pt 10pt;
+  font-size: 9pt;
+  line-height: 1.45;
+  page-break-inside: avoid;
+}
+
+.feature-item strong {
+  display: block;
+  color: #4338ca;
+  margin-bottom: 3pt;
+  font-size: 9.5pt;
+}
+
+/* Comparaison architectures S3 / final */
+.arch-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10pt;
+  margin: 10pt 0 14pt;
+}
+
+.arch-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 8pt;
+  padding: 12pt 14pt;
+  font-size: 9pt;
+  line-height: 1.45;
+  page-break-inside: avoid;
+}
+
+.arch-box h4 {
+  margin: 0 0 6pt;
+  font-size: 10pt;
+  color: #4338ca;
+}
+
+.arch-box.s3 {
+  background: #faf5ff;
+  border-color: #e9d5ff;
+}
+
+.arch-box.final {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+/* Table des matières */
+.toc {
+  list-style: none;
+  padding: 0;
+  margin: 8pt 0 20pt;
+}
+
+.toc li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #cbd5e1;
+  padding: 5pt 0;
+  font-size: 10pt;
+}
+
+.toc li span.num {
+  color: #6366f1;
+  font-weight: 700;
+  min-width: 24pt;
+}
+
+/* Références */
+.ref-section {
+  margin-bottom: 12pt;
+}
+
+.ref-section h3 {
+  font-size: 10pt;
+  color: #475569;
+  margin-bottom: 6pt;
+}
+
+.ref-list {
+  margin: 0;
+  padding-left: 16pt;
+  font-size: 9pt;
+}
+
+.annex-list li {
+  margin-bottom: 6pt;
+}
+
+.thanks-box {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  border-radius: 10pt;
+  padding: 16pt 20pt;
+  margin-top: 10pt;
+  border: 1px solid #e0e7ff;
+  page-break-inside: avoid;
+}
+
+.individual-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8pt;
+  padding: 12pt 14pt;
+  margin: 10pt 0;
+  page-break-inside: avoid;
+}
+
+.individual-box h3 {
+  margin-top: 0;
+  color: #b45309;
+  font-size: 11pt;
+}
+
+/* Sauts de page — uniquement sections majeures */
+.page-break {
+  page-break-before: always;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+}
+
+/* Charge de travail */
+.hours-bar {
+  display: flex;
+  height: 8pt;
+  border-radius: 4pt;
+  overflow: hidden;
+  margin: 8pt 0 4pt;
+  background: #e2e8f0;
+}
+
+.hours-bar span {
+  display: block;
+  height: 100%;
+}
+
+.hours-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8pt 14pt;
+  font-size: 8pt;
+  color: #64748b;
+  margin-bottom: 10pt;
+}
+
+.hours-legend i {
+  display: inline-block;
+  width: 8pt;
+  height: 8pt;
+  border-radius: 2pt;
+  margin-right: 4pt;
+  vertical-align: middle;
+}
