@@ -68,13 +68,13 @@ export default async function ReviewPage({ params, searchParams }: Props) {
     <>
       {/* Mobile swipe review */}
       {isSwipeMode && (
-        <div className="lg:hidden">
+        <div className="md:hidden">
           <MobileSwipeReview cards={mapped} deckId={id} deckName={deck.name} />
         </div>
       )}
 
       {/* Desktop / exam / quiz */}
-      <div className={isSwipeMode ? "hidden lg:block" : ""}>
+      <div className={isSwipeMode ? "hidden md:block" : ""}>
         <div className="max-w-2xl mx-auto space-y-6 px-4 py-8">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" asChild>

@@ -23,10 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-background text-foreground antialiased">
         <VisualPreferencesApplier />
         <PwaRegister />
-        <div className="hidden lg:block">
+        <div className="hidden md:block">
           <SiteHeaderShell />
         </div>
-        <main className="pb-16 lg:pb-0">
+        <main className="pb-16 md:pb-0">
           {children}
         </main>
         <MobileNav />

@@ -9,9 +9,7 @@ const navItems = [
   { label: "Decks", href: "/decks" },
   { label: "Fiches", href: "/fiche" },
   { label: "Pronote", href: "/pronote" },
-  { label: "Professeur", href: "/professeur" },
   { label: "Statistiques", href: "/statistics" },
-  { label: "À propos", href: "/a-propos" },
 ];
 
 type SiteHeaderProps = {
@@ -28,7 +26,7 @@ export function SiteHeader({ profileName }: SiteHeaderProps) {
         className={cn(
           "fixed top-0 z-50 w-full border-b px-6 py-4 md:px-8",
           isHome
-            ? "border-white/10 bg-black/25 backdrop-blur-md"
+            ? "border-white/20 bg-black/60 backdrop-blur-md"
             : "border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
         )}
       >
@@ -41,7 +39,7 @@ export function SiteHeader({ profileName }: SiteHeaderProps) {
             <img src="/logoocto.png" alt="Octo Learn" className="h-12 w-auto object-contain md:h-14" />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
+          <nav className="hidden items-center gap-6 md:flex" aria-label="Navigation principale">
             {navItems.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -53,7 +51,7 @@ export function SiteHeader({ profileName }: SiteHeaderProps) {
                     isHome
                       ? active
                         ? "text-white"
-                        : "text-white/85 hover:text-white"
+                        : "text-white hover:text-white/80"
                       : active
                         ? "text-foreground"
                         : "text-foreground/75 hover:text-foreground"

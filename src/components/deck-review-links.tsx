@@ -24,32 +24,9 @@ export function DeckReviewLinks({
         </Button>
       )}
       <Button asChild size="sm" variant="outline">
-        <Link href={`/decks/${deckId}/review?mode=difficult`}>
-          <Target className="mr-1 h-4 w-4" />
-          Difficiles
-        </Link>
-      </Button>
-      <Button asChild size="sm" variant="outline">
         <Link href={`/decks/${deckId}/review?mode=all`}>
           <Brain className="mr-1 h-4 w-4" />
-          Toutes
-        </Link>
-      </Button>
-      <Button asChild size="sm" variant="outline">
-        <Link href={`/decks/${deckId}/review?mode=exam`}>
-          <GraduationCap className="mr-1 h-4 w-4" />
-          Mode examen
-        </Link>
-      </Button>
-      <Button asChild size="sm" variant="outline">
-        <Link href={`/decks/${deckId}/review?mode=quiz`}>
-          <ClipboardList className="mr-1 h-4 w-4" />
-          QCM
-        </Link>
-      </Button>
-      <Button asChild size="sm" variant="outline">
-        <Link href={`/decks/${deckId}/review?mode=typed`}>
-          Réponse tapée
+          Toutes les cartes
         </Link>
       </Button>
     </div>

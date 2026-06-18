@@ -1,5 +1,3 @@
-import { PageLoadingSkeleton } from "@/components/page-loading-skeleton";
-
 export default function Loading() {
-  return <PageLoadingSkeleton title={false} />;
+  return <div className="min-h-screen bg-black" />;
 }

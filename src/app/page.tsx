@@ -22,11 +22,11 @@ export default async function HomePage() {
   return (
     <>
       {/* Mobile */}
-      <div className="lg:hidden">
+      <div className="md:hidden">
         <MobileHome {...props} />
       </div>
       {/* Desktop */}
-      <div className="hidden lg:block">
+      <div className="hidden md:block">
         <HomeHero {...props} />
       </div>
     </>
